@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Necklace: Student Unit</title>
+<style>
+:root{--bg:#faf7f2;--card:#fff;--tx:#2a2420;--mu:#6b625a;--ac:#7b2d4e;--ac2:#f3e3ea;--bd:#e4dcd2;--ok:#2f7d4f;--btn:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171417;--card:#221d22;--tx:#f1ebe6;--mu:#a99fa5;--ac:#e08ab0;--ac2:#3a2531;--bd:#3a323a;--ok:#6fcf97;--btn:#171417;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171417;--card:#221d22;--tx:#f1ebe6;--mu:#a99fa5;--ac:#e08ab0;--ac2:#3a2531;--bd:#3a323a;--ok:#6fcf97;--btn:#171417;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 Georgia,"Times New Roman",serif}
+main{max-width:720px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:.2em 0 0}h2{font-size:1.25rem;margin:.2em 0 .4em;color:var(--ac)}h3{font-size:1rem;margin:1.2em 0 .3em}
+.sub{color:var(--mu);font-size:.9rem;margin:0 0 12px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:4px 0 12px}
+#nav button{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--bd);background:var(--card);color:var(--tx);font:600 .95rem system-ui,sans-serif;cursor:pointer}
+#nav button.done{background:var(--ac2);border-color:var(--ac)}#nav button.on{background:var(--ac);color:var(--btn);border-color:var(--ac)}
+section{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px}
+.tag{display:inline-block;font:600 .72rem system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;background:var(--ac2);color:var(--ac);padding:2px 8px;border-radius:99px}
+.box{background:var(--ac2);border-radius:10px;padding:10px 14px;margin:10px 0}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input[type=text],textarea,select{width:100%;padding:9px 11px;border:1.5px solid var(--bd);border-radius:9px;background:var(--bg);color:var(--tx);font:inherit}
+textarea{min-height:110px;resize:vertical}
+.btn,.chip{font:600 .9rem system-ui,sans-serif;border-radius:99px;border:1.5px solid var(--ac);background:transparent;color:var(--ac);padding:7px 14px;cursor:pointer}
+.btn.p{background:var(--ac);color:var(--btn)}.chip.on{background:var(--ac);color:var(--btn)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{padding:4px 11px;font-size:.85rem}
+#drop{border:2.5px dashed var(--ac);border-radius:14px;padding:26px 12px;text-align:center;cursor:pointer;background:var(--ac2)}
+#drop.over{background:var(--bg)}#drop img{max-width:100%;max-height:300px;border-radius:10px}
+.ph{max-width:140px;max-height:140px;border-radius:10px;border:2px solid var(--ac);display:none}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.foot{display:flex;justify-content:space-between;margin-top:20px}
+.scene{border-top:1px solid var(--bd);padding:10px 0}.scene b{display:block}
+.mood{font-size:1.4rem;background:none;border:2px solid transparent;border-radius:10px;cursor:pointer;padding:2px 5px}.mood.on{border-color:var(--ac);background:var(--ac2)}
+canvas{width:100%;height:190px;border:1.5px solid var(--bd);border-radius:10px;background:#fff;touch-action:none}
+table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border:1px solid var(--bd);padding:6px;vertical-align:top;text-align:left}
+.wc{font:600 .85rem system-ui,sans-serif;color:var(--mu)}.wc.ok{color:var(--ok)}
+.ck{font:.92rem system-ui,sans-serif;margin:4px 0}.ck.ok{color:var(--ok)}
+q{font-style:italic}a{color:var(--ac);font-weight:600}
+.bc{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:6px;font-size:.85rem;position:relative}.bc img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block}.bc .chip{position:absolute;top:10px;right:10px;padding:0 8px;background:var(--card)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.cmp{grid-template-columns:1fr}}
+.cmp div{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px;font-size:.9rem;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<main>
+<h1>💎 The Necklace</h1>
+<p class="sub">Guy de Maupassant · a text-driven unit. Your answers save on this device.</p>
+<div id="nav"></div>
+
+<section data-s="1">
+<span class="tag">Activity 1 · Readiness</span>
+<h2>Your party outfit</h2>
+<div class="box"><b>(Collaborative board)</b> Imagine a big party. Everybody will notice you. <b>Drop a photo of what you would wear.</b> It can be a picture of you, or a photo from the internet.</div>
+<div id="drop" tabindex="0">📷 Drop a photo here, or tap to choose one<br><small>Then press “Post to board” so your class can see it.</small></div>
+<input type="file" id="file" accept="image/*" hidden>
+<div class="row" style="margin-top:10px"><input type="text" id="nm" data-k="nm" placeholder="Your name" style="flex:1"><button class="btn p" id="post" disabled>Post to board</button></div>
+<div class="wc" id="bs" style="margin-top:6px">Photos on the board are visible to everyone in this class.</div>
+<label>At the party, I feel:</label>
+<div class="chips" data-chips="r2"><button class="chip">😍 wonderful</button><button class="chip">😎 confident</button><button class="chip">😳 nervous</button><button class="chip">🤩 excited</button></div>
+<h3>Now close your eyes and imagine…</h3>
+<div class="box">Something you are wearing belongs to a friend. It is very valuable. It is the end of the night. You put your hand in your pocket and it is <b>gone</b>.</div>
+<label>What do you feel or what will you do?</label>
+<textarea data-k="r3" style="min-height:80px"></textarea>
+<h3>📌 Class board</h3>
+<div id="board" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px"></div>
+</section>
+
+<section data-s="2" hidden>
+<span class="tag">Activity 2 · Initial response</span>
+<h2>Read and see pictures</h2>
+<div class="box"><b>Read the story:</b> <a href="https://www.eastoftheweb.com/short-stories/UBooks/Neck.shtml" target="_blank" rel="noopener">“The Necklace” by Guy de Maupassant</a>. As you read, see pictures of Mathilde in your mind. Don’t worry about words you don’t know. There are no questions to answer. After each part, tap how Mathilde feels.</div>
+<div id="scenes"></div>
+<h3>Mathilde’s emotion map</h3>
+<div id="map" style="font-size:1.8rem;letter-spacing:.2em;min-height:2.2rem">–</div>
+</section>
+
+<section data-s="3" hidden>
+<span class="tag">Activity 3 · Intake response</span>
+<h2>What do you think?</h2>
+<label>1. Draw one scene you remember most clearly. Then show your partner.</label>
+<canvas id="cv"></canvas>
+<div class="row"><button class="btn" id="clr">Clear drawing</button><input type="text" data-k="i1" placeholder="Why did you choose this scene?" style="flex:1"></div>
+<label>2. Do you like Mathilde? <span id="lk" class="wc"></span></label>
+<input type="range" min="1" max="5" value="3" data-k="i2" id="lkr" style="width:100%"><div class="wc">1 = not at all · 5 = very much</div>
+<input type="text" data-k="i2b" placeholder="Why / why not?">
+<label>3. How sympathetic do you feel to her?</label>
+<div class="row"><span>At the beginning</span><input type="range" min="1" max="5" value="3" data-k="i3a"><span>At the end</span><input type="range" min="1" max="5" value="3" data-k="i3b"></div>
+<input type="text" data-k="i3c" placeholder="Did your feelings change? Why?">
+<label>4. Was it a good decision to replace the necklace without telling Madame Forestier?</label>
+<div class="chips" data-chips="i4"><button class="chip">Yes</button><button class="chip">No</button><button class="chip">Not sure</button></div>
+<input type="text" data-k="i4b" placeholder="What would you have done?">
+
+</section>
+
+<section data-s="4" hidden>
+<span class="tag">Activity 4 · Development 1</span>
+<h2>Write a diary entry</h2>
+<div class="box">Choose one event and one character. Write about 80–100 words with their thoughts, feelings and reactions. You will improve it in Activity 7.</div>
+<label>Event</label>
+<div class="chips" data-chips="e"><button class="chip">Mathilde borrows the necklace</button><button class="chip">The necklace is missing</button><button class="chip">The final conversation between Mathilde and Madame Forestier</button></div>
+<label>Character</label>
+<div class="chips" data-chips="c"><button class="chip">Monsieur Loisel</button><button class="chip">Madame Forestier</button></div>
+<label>Dear diary,</label>
+<textarea id="d1" data-k="d1"></textarea>
+<div class="wc" id="w1"></div>
+</section>
+
+<section data-s="5" hidden>
+<span class="tag">Activity 5 · Discovery</span>
+<h2>How does the author show feelings?</h2>
+<h3>1. Feelings from actions and descriptions</h3>
+<table><tr><th>Who</th><th>The author wrote</th><th>Feeling?</th></tr>
+<tr><td>Loisel</td><td><q>He turned a little pale</q> / <q>a hollow, pale figure</q></td><td><input type="text" data-k="f1"></td></tr>
+<tr><td>Loisel</td><td><q>both sick with grief and anguish</q></td><td><input type="text" data-k="f2"></td></tr>
+<tr><td>Forestier</td><td><q>astonished</q>, <q>stunned</q>, <q>deeply moved</q></td><td><input type="text" data-k="f3"></td></tr>
+<tr><td>Forestier</td><td><q>said coldly: “You should have returned it sooner”</q></td><td><input type="text" data-k="f4"></td></tr></table>
+<h3>2. “What if” sentences</h3>
+<div class="box"><q>If she had detected the substitution, what would she have thought?</q><br><b>If + had + past participle … would have + past participle.</b> Real or imagined?</div>
+<div class="row">If I had <input type="text" data-k="w1" style="flex:1"> , I would have <input type="text" data-k="w2" style="flex:1"></div>
+<div class="box" id="wf">…</div>
+<h3>3. Third person → first person</h3>
+<div class="box"><i>Story:</i> “He turned a little pale, because he had been saving that exact amount to buy a gun.”<br><i>Diary:</i> “I felt my face go pale. That money was for my hunting trip…”</div>
+<textarea data-k="fp" style="min-height:70px" placeholder="Choose a sentence about your character and rewrite it as a diary sentence."></textarea>
+</section>
+
+<section data-s="6" hidden>
+<span class="tag">Activity 6 · Research (outside class)</span>
+<h2>Find real language</h2>
+<div class="box"><b>Choose one of the following.</b> You are free to use any authentic English source, such as a song, movie, book, short story, article, blog, video, or other online content.</div>
+<div class="chips" data-chips="ro"><button class="chip">A: Diary language</button><button class="chip">B: Regret in real use</button></div>
+<div id="ra">
+<h3>A. Diary language</h3>
+<label>1. The title or link of the source</label><input type="text" data-k="a1">
+<label>2. Three words or expressions describing feelings</label><input type="text" data-k="a2">
+<label>3. Sentences that show a feeling through an action or description</label><textarea data-k="a3" style="min-height:80px"></textarea></div>
+<div id="rb" hidden>
+<h3>B. Regret in real use</h3>
+<label>1. The title or link of the source</label><input type="text" data-k="b1">
+<label>2. Sentences expressing regret about a past situation</label><textarea data-k="b2" style="min-height:80px"></textarea>
+<label>3. Explain what situation or past event the expressions refer to</label><textarea data-k="b3" style="min-height:80px"></textarea></div>
+</section>
+
+<section data-s="7" hidden>
+<span class="tag">Activity 7 · Development 2</span>
+<h2>Improve your diary entry</h2>
+<div class="box"><ol style="margin:0;padding-left:1.2em"><li>Review the diary entry you wrote in the previous activity.</li><li>Add more descriptive feeling words and expressions.</li><li>Include a sentence expressing regret or imagining an alternative past situation (if relevant).</li><li>Revise your diary entry to make it more expressive and engaging.</li></ol></div>
+<p><b>Final Product:</b> A revised diary entry (120–150 words) written from the perspective of Monsieur Loisel or Madame Forestier.</p>
+<div class="cmp" style="grid-template-columns:1fr"><div><b>My first draft</b><br><span id="old"></span></div></div>
+<label>My revised entry (120–150 words)</label>
+<button class="btn" id="cp">Copy my first draft in</button>
+<textarea id="d2" data-k="d2" style="min-height:190px;margin-top:8px"></textarea>
+<div class="wc" id="w2"></div>
+<h3>Partner feedback</h3>
+<textarea data-k="p1" style="min-height:90px"></textarea>
+<h3>Finish</h3>
+<button class="btn p" id="sum">Make my summary to submit</button>
+<textarea id="out" readonly hidden style="margin-top:8px"></textarea>
+<button class="btn" id="cpo" hidden style="margin-top:8px">Copy summary</button>
+<div class="box" id="sub" hidden><b>Last step: submit your work.</b><ol style="margin:6px 0 0;padding-left:1.2em"><li>Copy your summary above.</li><li>Paste it into a document (Google Docs or Word) and put your name in the file name.</li><li>Upload the file to the Google Drive folder: <a href="https://drive.google.com/drive/folders/1vAg8eNICfWh7jYQOidARbJ3iL9jlFL38" target="_blank" rel="noopener">Open the submission folder</a></li></ol></div>
+</section>
+
+<div class="foot"><button class="btn" id="bk">← Back</button><button class="btn p" id="nx">Next →</button></div>
+</main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let cur=1,N=7,S={};
+try{S=JSON.parse(localStorage.getItem("necklace-unit")||"{}")}catch(e){}
+function save(){try{localStorage.setItem("necklace-unit",JSON.stringify(S))}catch(e){}}
+const wc=t=>t.trim()?t.trim().split(/\s+/).length:0;
+function go(n){cur=Math.max(1,Math.min(N,n));$$("section").forEach(s=>s.hidden=+s.dataset.s!==cur);
+$$("#nav button").forEach(b=>{const k=+b.dataset.n;b.classList.toggle("on",k===cur);b.classList.toggle("done",k<cur)});
+$("#bk").style.visibility=cur===1?"hidden":"visible";$("#nx").style.visibility=cur===N?"hidden":"visible";
+if(cur===7)prep7();scrollTo(0,0)}
+for(let i=1;i<=N;i++){const b=document.createElement("button");b.textContent=i;b.dataset.n=i;b.onclick=()=>go(i);$("#nav").append(b)}
+$("#bk").onclick=()=>go(cur-1);$("#nx").onclick=()=>go(cur+1);
+// text fields
+$$("[data-k]").forEach(e=>{if(S[e.dataset.k]!=null)e.value=S[e.dataset.k];e.addEventListener("input",()=>{S[e.dataset.k]=e.value;save();upd()})});
+// chip groups (single select)
+$$("[data-chips]").forEach(g=>{const k=g.dataset.chips;[...g.children].forEach(c=>{if(S[k]===c.textContent)c.classList.add("on");c.onclick=()=>{[...g.children].forEach(x=>x.classList.remove("on"));c.classList.add("on");S[k]=c.textContent;save();upd()}})});
+// photo
+const drop=$("#drop"),file=$("#file");let photo="";
+let db=null,canPost=false,mine=null,own=false;
+function showPhoto(f){if(!f||!f.type.startsWith("image/"))return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,520/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);photo=c.toDataURL("image/jpeg",.7);drop.innerHTML="";const i=new Image();i.src=photo;i.alt="My party outfit";drop.append(i);$("#post").disabled=!(db&&canPost)};im.src=r.result};r.readAsDataURL(f)}
+drop.onclick=()=>file.click();drop.onkeydown=e=>{if(e.key==="Enter")file.click()};
+file.onchange=()=>showPhoto(file.files[0]);
+["dragenter","dragover"].forEach(v=>drop.addEventListener(v,e=>{e.preventDefault();drop.classList.add("over")}));
+["dragleave","drop"].forEach(v=>drop.addEventListener(v,e=>{e.preventDefault();drop.classList.remove("over")}));
+drop.addEventListener("drop",e=>showPhoto(e.dataTransfer.files[0]));
+// scenes
+const SC=["Mathilde dreams of a rich life","The invitation to the ball","Borrowing the necklace","The night of the ball","The necklace is lost","Ten years of hard work","The truth"],EM=["😍","😢","😡","😨","😮","😔"];S.m=S.m||[];
+SC.forEach((t,i)=>{const d=document.createElement("div");d.className="scene";d.innerHTML="<b>"+(i+1)+". "+t+"</b>";EM.forEach(m=>{const b=document.createElement("button");b.className="mood"+(S.m[i]===m?" on":"");b.textContent=m;b.onclick=()=>{S.m[i]=m;save();[...d.querySelectorAll(".mood")].forEach(x=>x.classList.toggle("on",x===b));map()};d.append(b)});$("#scenes").append(d)});
+function map(){$("#map").textContent=SC.map((_,i)=>S.m[i]||"·").join(" → ")}map();
+// drawing
+const cv=$("#cv"),cx=cv.getContext("2d");let dr=false;
+function sz(){const r=cv.getBoundingClientRect();if(r.width){cv.width=r.width;cv.height=r.height}}
+function pt(e){const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+cv.onpointerdown=e=>{sz2();dr=true;cx.beginPath();cx.moveTo(...pt(e))};
+function sz2(){if(cv.width!==Math.round(cv.getBoundingClientRect().width)&&!cv._d){const im=cx.getImageData(0,0,1,1);sz()}cx.lineWidth=3;cx.lineCap="round";cx.strokeStyle="#7b2d4e"}
+cv.onpointermove=e=>{if(dr){cx.lineTo(...pt(e));cx.stroke()}};
+cv.onpointerup=cv.onpointerleave=()=>{dr=false;cv._d=1};
+$("#clr").onclick=()=>{cx.clearRect(0,0,cv.width,cv.height)};
+// live updates
+function upd(){const l=+($("#lkr").value);$("#lk").textContent=["","😖","🙁","😐","🙂","😍"][l]||"";
+$("#wf").textContent="If I had "+(S.w1||"…")+", I would have "+(S.w2||"…")+".";
+const a=wc($("#d1").value);$("#w1").textContent=a+" words (aim for 80–100)";$("#w1").className="wc"+(a>=80&&a<=100?" ok":"");
+const t=$("#d2").value,b=wc(t);$("#w2").textContent=b+" words (aim for 120–150)";$("#w2").className="wc"+(b>=120&&b<=150?" ok":"");
+}
+function prep7(){$("#old").textContent=$("#d1").value||"(no first draft yet)";upd()}
+$("#cp").onclick=()=>{if(!$("#d2").value||confirm("Replace your text with the first draft?")){$("#d2").value=$("#d1").value;S.d2=$("#d2").value;save();upd()}};
+$("#sum").onclick=()=>{const g=k=>S[k]||"-";$("#out").value=["THE NECKLACE: MY WORK","","Party feeling: "+g("r2")+" | If my friend’s item is lost: "+g("r3"),"Emotion map: "+SC.map((_,i)=>S.m[i]||"·").join(" "),"Event: "+g("e")+" | Character: "+g("c"),"","FIRST DRAFT:",g("d1"),"","DISCOVERY: feelings: "+[g("f1"),g("f2"),g("f3"),g("f4")].join("; "),"What-if: If I had "+g("w1")+", I would have "+g("w2")+".","","RESEARCH ("+g("ro")+"): "+[g("a1"),g("a2"),g("a3"),g("b1"),g("b2"),g("b3")].filter(x=>x!="-").join(" / "),"","REVISED ENTRY:",g("d2"),"","Partner feedback: "+g("p1")].join("\n");$("#out").hidden=false;$("#cpo").hidden=false;$("#sub").hidden=false;$("#out").style.minHeight="260px"};
+$("#cpo").onclick=async()=>{const o=$("#out");try{await navigator.clipboard.writeText(o.value);$("#cpo").textContent="Copied ✓"}catch(e){o.select();$("#cpo").textContent="Press Ctrl/Cmd+C"}};
+$("[data-chips=ro]").addEventListener("click",()=>{const b=/^B/.test(S.ro||"");$("#ra").hidden=b;$("#rb").hidden=!b});
+if(/^B/.test(S.ro||"")){$("#ra").hidden=true;$("#rb").hidden=false}
+function msg(t){$("#bs").textContent=t}
+function card(d){const v=d.data()||{},c=document.createElement("div");c.className="bc";
+const s=typeof v.img==="string"&&v.img.startsWith("data:image/jpeg;base64,")&&v.img.length<300000&&/^[A-Za-z0-9+/=]+$/.test(v.img.slice(23));
+if(s){const i=new Image();i.src=v.img;i.alt="Party outfit";c.append(i)}
+const n=document.createElement("div");n.textContent=String(v.name||"Anonymous").slice(0,40);n.style.cssText="font-weight:600;margin-top:4px";c.append(n);
+if(d.id===mine||own){const x=document.createElement("button");x.className="chip";x.textContent="✕";x.title="Remove";x.onclick=()=>{db.doc("board/"+d.id).delete().catch(()=>msg("Could not remove that photo."))};c.append(x)}return c}
+(async()=>{let d0=null,us=null;
+try{if(window.claude&&claude.use){us=await claude.use("user");d0=await claude.use("db")}}catch(e){}
+if(!d0||!us){msg("The class board is not available here. You can still prepare your photo.");return}
+db=d0;try{mine=await us.id();own=await us.isOwner();canPost=(await us.can("data.write"))!==false&&!!mine}catch(e){}
+$("#post").disabled=!(canPost&&photo);
+if(!canPost)msg("You can see the board, but you need Contributor access to post. Ask your teacher.");
+let first=true;const tm=setTimeout(()=>msg("The board is taking a while to load…"),10000);
+db.collection("board").orderBy("t","desc").limit(60).onSnapshot(s=>{clearTimeout(tm);if(first&&!s.metadata.fromCache){first=false;if(canPost)msg("Photos on the board are visible to everyone in this class.")}
+$("#board").replaceChildren(...s.docs.map(card));if(!s.docs.length)$("#board").textContent="No photos yet. Be the first!"},e=>{clearTimeout(tm);msg(e.code==="revoked"?"Board access ended.":"The board could not be loaded.")})})();
+$("#post").onclick=async()=>{if(!db||!photo||!mine)return;const b=$("#post");b.disabled=true;try{await db.doc("board/"+mine).set({name:($("#nm").value.trim()||"Anonymous").slice(0,40),img:photo,t:Date.now()});msg("Posted ✓")}catch(e){msg(e.code==="invalid_argument"?"You can’t post here. Ask your teacher for Contributor access.":"Could not post. Please try again.")}b.disabled=false};
+upd();go(1);
+</script>
+</body>
+</html>
